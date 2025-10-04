@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Flask App{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h1>Welcome to the Dashboard, {{ username }}!</h1>
+        <p>You have successfully logged in.</p>
+    </div>
+    
+    <div class="dashboard-content">
+        <div class="card">
+            <h3>User Information</h3>
+            <p><strong>Username:</strong> {{ username }}</p>
+            <p><strong>Status:</strong> Logged In</p>
+        </div>
+        
+        <div class="card">
+            <h3>Quick Actions</h3>
+            <ul>
+                <li><a href="#" class="action-link">View Profile</a></li>
+                <li><a href="#" class="action-link">Settings</a></li>
+                <li><a href="{{ url_for('logout') }}" class="action-link">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
